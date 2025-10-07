@@ -1,0 +1,27 @@
+{
+	"backtrace" : 0,
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : 
+		[
+			"src/03-example/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			}
+		]
+	},
+	"id" : "03-example_autogen_timestamp_deps::@513269d6dc40b6fb9de5",
+	"isGeneratorProvided" : true,
+	"name" : "03-example_autogen_timestamp_deps",
+	"paths" : 
+	{
+		"build" : "src/03-example",
+		"source" : "src/03-example"
+	},
+	"sources" : [],
+	"type" : "UTILITY"
+}

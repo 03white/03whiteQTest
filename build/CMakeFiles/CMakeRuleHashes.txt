@@ -1,0 +1,8 @@
+# Hashes of file build rules.
+a78a4540757542da75625eb1ae3d8e44 src/01-frameless/01-frameless_autogen/EWIEGA46WW/qrc_resources.cpp
+6558c8cdc33d1ac8f1c1405873808a86 src/01-frameless/01-frameless_autogen/timestamp
+85323c082cffba3286524792d9177b78 src/01-frameless/CMakeFiles/01-frameless_autogen
+99159d0146155b27aa32998ff101a106 src/03-example/03-example_autogen/timestamp
+89a51175bcac47768946fa586384dfd4 src/03-example/CMakeFiles/03-example_autogen
+6ac99d1660748cc51adb5b3028ec43ae src/04-snake/04-snake_autogen/timestamp
+3d303dbe3e0a60abc571a47b97b545dc src/04-snake/CMakeFiles/04-snake_autogen

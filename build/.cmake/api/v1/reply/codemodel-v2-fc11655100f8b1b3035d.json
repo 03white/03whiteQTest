@@ -1,0 +1,240 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"jsonFile" : "directory-.-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : "."
+				},
+				{
+					"build" : "src",
+					"childIndexes" : 
+					[
+						2,
+						3,
+						4
+					],
+					"jsonFile" : "directory-src-c94b7c2814d5a21df52c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "src"
+				},
+				{
+					"build" : "src/01-frameless",
+					"jsonFile" : "directory-src.01-frameless-0b88a36ab4fff52e3e6b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 2,
+					"source" : "src/01-frameless",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				},
+				{
+					"build" : "src/03-example",
+					"jsonFile" : "directory-src.03-example-d38e984a9a03f4bd415b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 3,
+					"source" : "src/03-example",
+					"targetIndexes" : 
+					[
+						3,
+						4,
+						5
+					]
+				},
+				{
+					"build" : "src/04-snake",
+					"jsonFile" : "directory-src.04-snake-3eccb71747b523de6a58.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 4,
+					"source" : "src/04-snake",
+					"targetIndexes" : 
+					[
+						6,
+						7,
+						8
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "QThreadProject"
+				},
+				{
+					"childIndexes" : 
+					[
+						2,
+						3,
+						4
+					],
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "QTProject",
+					"parentIndex" : 0
+				},
+				{
+					"directoryIndexes" : 
+					[
+						2
+					],
+					"name" : "01-frameless",
+					"parentIndex" : 1,
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						3
+					],
+					"name" : "03-example",
+					"parentIndex" : 1,
+					"targetIndexes" : 
+					[
+						3,
+						4,
+						5
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						4
+					],
+					"name" : "04-snake",
+					"parentIndex" : 1,
+					"targetIndexes" : 
+					[
+						6,
+						7,
+						8
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 2,
+					"id" : "01-frameless::@8a41fa5082960c5ac1d5",
+					"jsonFile" : "target-01-frameless-a278adf4911260db43cf.json",
+					"name" : "01-frameless",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "01-frameless_autogen::@8a41fa5082960c5ac1d5",
+					"jsonFile" : "target-01-frameless_autogen-fca5f40037fc5fc999fc.json",
+					"name" : "01-frameless_autogen",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "01-frameless_autogen_timestamp_deps::@8a41fa5082960c5ac1d5",
+					"jsonFile" : "target-01-frameless_autogen_timestamp_deps-a5e5e0a20e851bedc4ac.json",
+					"name" : "01-frameless_autogen_timestamp_deps",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "03-example::@513269d6dc40b6fb9de5",
+					"jsonFile" : "target-03-example-4d9149f9eb0978f9e555.json",
+					"name" : "03-example",
+					"projectIndex" : 3
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "03-example_autogen::@513269d6dc40b6fb9de5",
+					"jsonFile" : "target-03-example_autogen-c0948565bdbcef414fa3.json",
+					"name" : "03-example_autogen",
+					"projectIndex" : 3
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "03-example_autogen_timestamp_deps::@513269d6dc40b6fb9de5",
+					"jsonFile" : "target-03-example_autogen_timestamp_deps-c9e8d96e0a562bc9951e.json",
+					"name" : "03-example_autogen_timestamp_deps",
+					"projectIndex" : 3
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "04-snake::@34f140ad5593d103b07c",
+					"jsonFile" : "target-04-snake-4900b2e99528784c0409.json",
+					"name" : "04-snake",
+					"projectIndex" : 4
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "04-snake_autogen::@34f140ad5593d103b07c",
+					"jsonFile" : "target-04-snake_autogen-802076dd52562df5f715.json",
+					"name" : "04-snake_autogen",
+					"projectIndex" : 4
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "04-snake_autogen_timestamp_deps::@34f140ad5593d103b07c",
+					"jsonFile" : "target-04-snake_autogen_timestamp_deps-a49bd23dd8e70f72adbd.json",
+					"name" : "04-snake_autogen_timestamp_deps",
+					"projectIndex" : 4
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/Pragram/C++/Qt/QThread/build",
+		"source" : "D:/Pragram/C++/Qt/QThread"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"BUILD_DIR" : "D:/Pragram/C++/Qt/QThread/build/src/01-frameless/01-frameless_autogen",
+	"CMAKE_BINARY_DIR" : "D:/Pragram/C++/Qt/QThread/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "D:/Pragram/C++/Qt/QThread/build/src/01-frameless",
+	"CMAKE_CURRENT_SOURCE_DIR" : "D:/Pragram/C++/Qt/QThread/src/01-frameless",
+	"CMAKE_SOURCE_DIR" : "D:/Pragram/C++/Qt/QThread",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "MinGW Makefiles",
+	"INCLUDE_DIR" : "D:/Pragram/C++/Qt/QThread/build/src/01-frameless/01-frameless_autogen/include",
+	"INPUTS" : 
+	[
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/maxmize.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/sound.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/randomplay.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/pause.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/pre.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/close.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/love.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/playing.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/next.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/minimize.svg",
+		"D:/Pragram/C++/Qt/QThread/src/01-frameless/icons/load.svg"
+	],
+	"LOCK_FILE" : "D:/Pragram/C++/Qt/QThread/build/src/01-frameless/CMakeFiles/01-frameless_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "D:/Qt/6.5.3/mingw_64/./bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "D:/Pragram/C++/Qt/QThread/build/src/01-frameless/CMakeFiles/01-frameless_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
+	"SOURCE" : "D:/Pragram/C++/Qt/QThread/src/01-frameless/resources.qrc",
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}
