@@ -45,7 +45,7 @@ private:
     QColor bgColor;
     QColor defaultColor=QColor(0,0,0,0);
     QColor selectedColor=QColor("#1BD15F");
-    QColor hoverColor = QColor(241, 241, 241, 200);
+    QColor hoverColor = QColor(225, 225, 225); 
     qreal widgetRatio;//宽高比
     bool selected_;
     void init();

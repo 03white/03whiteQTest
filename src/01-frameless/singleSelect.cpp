@@ -138,15 +138,10 @@ private slots
  SingleSelectItem* clickedItem = qobject_cast<SingleSelectItem*>(sender());
     
     if (!clickedItem) return;
-    // 如果点击的是当前已选中的项目，不做任何事
     if (clickedItem == currentSelected) return;
-    
-    // 取消之前选中的项目
     if (currentSelected) {
         currentSelected->setSelected(false);
     }
-    
-    // 设置新的选中项目
     clickedItem->setSelected(true);
     currentSelected = clickedItem;
  }
