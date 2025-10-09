@@ -7,11 +7,13 @@ customIcon::customIcon(QString iconPath, QString hint, int r, QWidget *parent):
     QSvgRenderer renderer;
     renderer.load(iconPath);
     QSize size = renderer.defaultSize();
+
     iconImg = new QPixmap(size);
     iconImg->fill(Qt::transparent);
+
     QPainter painter(iconImg);
     painter.setRenderHints(QPainter::Antialiasing);
-    renderer.render(&painter);
+    renderer.render(&painter);//将图标写入iconImg(QPixmap)？
 
     widgetRatio = iconImg->height() / iconImg->width();
     bgColor = defaultColor;
@@ -28,7 +30,7 @@ customIcon::customIcon(const QPixmap &icon, QString hint, int r, QWidget *parent
 }
 
 void customIcon::paintEvent(QPaintEvent *event){
-    resize(height() / widgetRatio, height());
+    resize(height() / widgetRatio, height());//适配图标，调整按钮size
 
     QPainter bgPainter(this);
     bgPainter.setRenderHints(QPainter::Antialiasing);

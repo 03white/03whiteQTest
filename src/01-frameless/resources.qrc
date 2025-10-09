@@ -12,5 +12,6 @@
         <file>icons/sound.svg</file>
         <file>icons/love.svg</file>
         <file>icons/load.svg</file>
+        <file>pics/donadona.png</file>
     </qresource>
 </RCC>
