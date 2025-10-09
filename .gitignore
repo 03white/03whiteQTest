@@ -1,2 +1,20 @@
 # Build directories
+
+# Build directories
 build/
+*/build/
+*/*/build/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Qt
+*.pro.user
+*.autosave
+
+# 其他
+.DS_Store
+Thumbs.db
