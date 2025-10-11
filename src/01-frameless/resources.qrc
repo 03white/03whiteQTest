@@ -13,5 +13,6 @@
         <file>icons/love.svg</file>
         <file>icons/load.svg</file>
         <file>pics/donadona.png</file>
+        <file>pics/coverhover.svg</file>
     </qresource>
 </RCC>

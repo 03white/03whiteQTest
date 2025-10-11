@@ -1,7 +1,7 @@
 #pragma once
 #include "iconbutton.h"
 #include "singleSelect.h"
-#include "nowplayingcover.h"
+#include"musicplaywidget.h"
 #include <QApplication>
 #include <QWidget>
 #include <QHBoxLayout>
@@ -68,15 +68,18 @@ public:
         nextBtn = new customIcon(":icons/next.svg", "Next", 10, this);
         playModel = new customIcon(":icons/randomplay.svg", "Random", 10, this);
         soundBtn = new customIcon(":icons/sound.svg", "Sound", 10, this);
-        playingCover = new NowPlayingCover(":pics/donadona.png", "", this);
+        playingCover = new MusicPlayWidget::NowPlayingCover(":pics/donadona.png", ":pics/coverhover.svg", this);
+        scrollText =new MusicPlayWidget::ScrollTextWidget("123456789",this);
         playAndPauseBtn->setFixedSize(30, 30);
         preBtn->setFixedSize(30, 30);
         nextBtn->setFixedSize(30, 30);
         playModel->setFixedSize(30, 30);
         soundBtn->setFixedSize(25, 25);
+        scrollText->setFixedSize(40,10);
         bottomBarMidLayout = new QHBoxLayout(rbBar);
         bottomBarMidLayout->setSpacing(15);
         bottomBarMidLayout->addWidget(playingCover, 0, Qt::AlignLeft);
+        bottomBarMidLayout->addWidget(scrollText);
         bottomBarMidLayout->addStretch(1);
         bottomBarMidLayout->addWidget(playModel);
         bottomBarMidLayout->addWidget(preBtn);
@@ -148,7 +151,8 @@ private:
     SingleSelectGroup *singleSelectGroup;
     SingleSelectItem *loveBtn;
     SingleSelectItem *loadBtn;
-    NowPlayingCover *playingCover;
+    MusicPlayWidget::NowPlayingCover *playingCover;
+    MusicPlayWidget::ScrollTextWidget *scrollText;
     QPoint dragPos;
     bool dragging = false;
 };

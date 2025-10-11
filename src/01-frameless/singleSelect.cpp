@@ -1,9 +1,4 @@
 #include"singleSelect.h"
-
-
-
-
-
 /*SingleSelectItem*/
 
 /*************
