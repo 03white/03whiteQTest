@@ -1,7 +1,8 @@
 #pragma once
-#include "iconbutton.h"
-#include "singleSelect.h"
-#include"musicplaywidget.h"
+#include "components/iconbutton.h"
+#include "components/singleSelect.h"
+#include "components/musicplaywidget.h"
+#include "components/strokehoverbutton.h"
 #include <QApplication>
 #include <QWidget>
 #include <QHBoxLayout>
@@ -67,14 +68,14 @@ public:
         preBtn = new customIcon(":icons/pre.svg", "Pre", 10, this);
         nextBtn = new customIcon(":icons/next.svg", "Next", 10, this);
         playModel = new customIcon(":icons/randomplay.svg", "Random", 10, this);
-        soundBtn = new customIcon(":icons/sound.svg", "Sound", 10, this);
+        soundBtnTest = new StrokeHoverButton(":icons/sound.svg",QColor(0,255,0),this);
         playingCover = new MusicPlayWidget::NowPlayingCover(":pics/donadona.png", ":pics/coverhover.svg", this);
         scrollText =new MusicPlayWidget::ScrollTextWidget("123456789",this);
         playAndPauseBtn->setFixedSize(30, 30);
         preBtn->setFixedSize(30, 30);
         nextBtn->setFixedSize(30, 30);
         playModel->setFixedSize(30, 30);
-        soundBtn->setFixedSize(25, 25);
+        soundBtnTest->setFixedSize(25, 25);
         scrollText->setFixedSize(40,10);
         bottomBarMidLayout = new QHBoxLayout(rbBar);
         bottomBarMidLayout->setSpacing(15);
@@ -85,7 +86,7 @@ public:
         bottomBarMidLayout->addWidget(preBtn);
         bottomBarMidLayout->addWidget(playAndPauseBtn);
         bottomBarMidLayout->addWidget(nextBtn);
-        bottomBarMidLayout->addWidget(soundBtn);
+        bottomBarMidLayout->addWidget(soundBtnTest);
         bottomBarMidLayout->addStretch(1);
 
         loveBtn = new SingleSelectItem(":icons/love.svg", "我喜欢", this);
@@ -147,6 +148,7 @@ private:
     customIcon *nextBtn;
     customIcon *playModel;
     customIcon *soundBtn;
+    StrokeHoverButton *soundBtnTest;
     QVBoxLayout *leftPageLayout;
     SingleSelectGroup *singleSelectGroup;
     SingleSelectItem *loveBtn;

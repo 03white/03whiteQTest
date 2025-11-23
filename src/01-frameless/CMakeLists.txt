@@ -1,14 +1,13 @@
 project(01-frameless)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/build/bin)
-file(GLOB SRC ${PROJECT_SOURCE_DIR}/*.cpp)
-file(GLOB HEAD ${PROJECT_SOURCE_DIR}/*.h)    
+file(GLOB SRC ${PROJECT_SOURCE_DIR}/*.cpp ${PROJECT_SOURCE_DIR}/components/*.cpp)
+file(GLOB HEAD ${PROJECT_SOURCE_DIR}/*.h ${PROJECT_SOURCE_DIR}/components/*.h)    
 # 1. 创建app
 add_executable(${PROJECT_NAME} 
     ${SRC}
     ${HEAD}
     resources.qrc
 )
-
 
 # 2. 链接Qt库（和其他依赖）
 # 使用 PRIVATE 因为Qt Core是core_lib的私有依赖，

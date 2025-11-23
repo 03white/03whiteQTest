@@ -1,0 +1,29 @@
+#pragma once
+#include <QPushButton>
+#include <QString>
+#include <QtSvg>
+#include <QPixmap>
+#include <QImage>
+#include <QPainter>
+/*
+1.有图标：svg(矢量)图标
+2.形状：矩形（近似正方形），贴合图标
+3.静态色彩：透明,无边框
+4.悬停效果：悬停时，图标有绿色描边
+5.受击反馈：无     
+*/
+class StrokeHoverButton:public QPushButton{
+    Q_OBJECT
+public:
+    //constructor
+    StrokeHoverButton(QString iconPath="",QColor hoverColor=QColor(0,255,0),QWidget *parent=nullptr);
+protected:
+    void paintEvent(QPaintEvent *event)override;
+    void enterEvent(QEnterEvent *event)override;
+    void leaveEvent(QEvent *event)override;
+private:
+    std::unique_ptr<QPixmap> iconPixmap_;
+    qreal widgetRatio_;//图标的宽高比
+    QColor hoverColor_;
+    bool isHovered_;
+};

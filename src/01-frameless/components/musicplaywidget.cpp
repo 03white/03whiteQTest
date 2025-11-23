@@ -37,12 +37,13 @@ void NowPlayingCover::leaveEvent(QEvent*event){
 */
 IconButton::IconButton(const QString &iconPath,const QString &iconHint,QWidget *parent)
             :iconHint_(iconHint)
+            ,hovered_(false)
             ,QPushButton(parent)
 {
     QSvgRenderer renderer;
     renderer.load(iconPath);
     QSize size = renderer.defaultSize();
-    lovePixmap_ =std::make_unique<QPixmap>(*(new QPixmap(size)));
+    lovePixmap_ =std::make_unique<QPixmap>(size);
     lovePixmap_->fill(Qt::transparent);
     QPainter painter(lovePixmap_.get());
     painter.setRenderHints(QPainter::Antialiasing);
@@ -55,6 +56,17 @@ void IconButton::paintEvent(QPaintEvent *event){
     QPainter pixmapPainter(this);
     pixmapPainter.setRenderHints(QPainter::Antialiasing);
     pixmapPainter.drawPixmap((width()-lovePixmap_->width())/2,(height()-lovePixmap_->height())/2,*lovePixmap_);
+}
+
+void IconButton::enterEvent(QEnterEvent *event){
+
+
+
+}
+
+void IconButton::leaveEvent(QEvent *event){
+
+
 }
 
 /*
@@ -141,5 +153,28 @@ void ScrollTextWidget::updateScroll(){
     }
     update();
 }
+
+/*
+@class:MusicPlayWidget
+*/
+MusicPlayWidget::MusicPlayWidget(NowPlayingCover*npc,ScrollTextWidget*stw,QWidget*parent=nullptr)
+    : QWidget(parent)
+    , mainLayout_(new QHBoxLayout(this))
+    , rightLayout_(new QVBoxLayout())
+    , rbLayout_(new QHBoxLayout())
+{
+    mainLayout_->addWidget(npc);
+    npc->setParent(this);
+    mainLayout_->addLayout(rightLayout_);
+    rightLayout_->addWidget(stw);
+    stw->setParent(this);
+    rightLayout_->addLayout(rbLayout_);
+}
+
+void MusicPlayWidget::addItem(StrokeHoverButton *btn){
+    rbLayout_->addWidget(btn);
+    btn->setParent(this);
+}
+
 
 }

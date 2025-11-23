@@ -119,6 +119,7 @@ SingleSelectGroup::SingleSelectGroup(QString prompt,QWidget *parent):prompt_(new
     layout->setSpacing(10);
     layout->setAlignment(Qt::AlignTop);
     layout->addWidget(prompt_);
+    prompt_->setAlignment(Qt::AlignCenter);
 }
 
 void SingleSelectGroup::addItem(SingleSelectItem*singleSelect){
@@ -130,7 +131,7 @@ void SingleSelectGroup::addItem(SingleSelectItem*singleSelect){
 private slots 
 *************/
  void SingleSelectGroup::onItemClicked(){
- SingleSelectItem* clickedItem = qobject_cast<SingleSelectItem*>(sender());
+ SingleSelectItem* clickedItem = qobject_cast<SingleSelectItem*>(sender());//槽函数直接获取信号对象
     
     if (!clickedItem) return;
     if (clickedItem == currentSelected) return;
