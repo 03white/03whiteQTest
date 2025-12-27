@@ -23,6 +23,7 @@ set(CMAKE_AUTORCC ON)
 # include_directories(${Qt6Core_INCLUDE_DIRS}) # 通常不需要手动设置
 
 # 5. 添加子模块
-add_subdirectory(01-frameless)
-add_subdirectory(03-example)
+add_subdirectory(01-Music)
+add_subdirectory(02-PrimordialComponentExample)
+add_subdirectory(03-CustomComponentExample)
 add_subdirectory(04-snake)

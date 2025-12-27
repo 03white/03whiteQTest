@@ -84,13 +84,13 @@ private:
     qint32 height_;
 };
 
-class Widget : public QWidget
+class MainWindow : public QWidget
 {
     Q_OBJECT
 
 public:
-    Widget(QWidget *parent = nullptr);
-    ~Widget();
+    MainWindow(QWidget *parent = nullptr);
+    ~MainWindow();
 protected:
     void paintEvent(QPaintEvent*ev){
         QPainter painter(this);

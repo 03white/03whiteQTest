@@ -12,11 +12,13 @@
 4.悬停效果：悬停时，图标有绿色描边
 5.受击反馈：无     
 */
+namespace MusicPlayWidget{
+
 class StrokeHoverButton:public QPushButton{
     Q_OBJECT
 public:
     //constructor
-    StrokeHoverButton(QString iconPath="",QColor hoverColor=QColor(0,255,0),QWidget *parent=nullptr);
+    StrokeHoverButton(QString iconPath="",QColor hoverColor=QColor(31,225,100,1),QWidget *parent=nullptr);
 protected:
     void paintEvent(QPaintEvent *event)override;
     void enterEvent(QEnterEvent *event)override;
@@ -27,3 +29,5 @@ private:
     QColor hoverColor_;
     bool isHovered_;
 };
+
+}

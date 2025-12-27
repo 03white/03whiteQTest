@@ -3,8 +3,8 @@ project(04-snake VERSION 0.1 LANGUAGES CXX)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/build/bin)
 set(PROJECT_SOURCES
         main.cpp
-        widget.cpp
-        widget.h
+        mainWindow.cpp
+        mainWindow.h
 )
 add_executable(${PROJECT_NAME}
             ${PROJECT_SOURCES}

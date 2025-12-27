@@ -29,7 +29,6 @@ protected:
     void paintEvent(QPaintEvent *event) override;
     void enterEvent(QEnterEvent *event) override;
     void leaveEvent(QEvent *event) override;
-    void mousePressEvent(QMouseEvent *event) override;
 private:
     qint32 radius_;//圆角
     qreal widgetRatio;//宽高比
@@ -43,8 +42,6 @@ private:
     QColor hoverColor = QColor(225, 225, 225); 
     void init();
 };
-
-
 
 class SingleSelectGroup:public QWidget{
     Q_OBJECT

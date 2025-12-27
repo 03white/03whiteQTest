@@ -2,6 +2,7 @@
 /*************
 public method 
 *************/
+namespace MusicPlayWidget{
 //constructor
 StrokeHoverButton::StrokeHoverButton(QString iconPath,QColor hoverColor,QWidget *parent):
      hoverColor_(hoverColor)
@@ -72,4 +73,6 @@ void StrokeHoverButton::leaveEvent(QEvent *event){
     Q_UNUSED(event);
     isHovered_=false;
     update();
+}
+
 }

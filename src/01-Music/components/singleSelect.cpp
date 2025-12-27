@@ -65,8 +65,6 @@ void SingleSelectItem::paintEvent(QPaintEvent *event){
     font.setFamily("Microsoft YaHei"); 
     textPainter.setFont(font);
     textPainter.drawText(textRect, Qt::AlignLeft | Qt::AlignVCenter, text_);
-  
-
 }
 
 void SingleSelectItem::enterEvent(QEnterEvent *event){
@@ -82,9 +80,6 @@ void SingleSelectItem::leaveEvent(QEvent *event){
     update();
 }
 
-void SingleSelectItem::mousePressEvent(QMouseEvent *event){
-    QPushButton::mousePressEvent(event);
-}
 /*************
 private method 
 *************/

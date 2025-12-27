@@ -1,4 +1,4 @@
-project(01-frameless)
+project(01-Music)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/build/bin)
 file(GLOB SRC ${PROJECT_SOURCE_DIR}/*.cpp ${PROJECT_SOURCE_DIR}/components/*.cpp)
 file(GLOB HEAD ${PROJECT_SOURCE_DIR}/*.h ${PROJECT_SOURCE_DIR}/components/*.h)    

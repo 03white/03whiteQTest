@@ -1,6 +1,6 @@
-#include "widget.h"
+#include "mainWindow.h"
 
-Widget::Widget(QWidget *parent)
+MainWindow::MainWindow(QWidget *parent)
     : QWidget(parent)
 {
     for(int i=0;i<30;i++){
@@ -80,8 +80,8 @@ Widget::Widget(QWidget *parent)
         this->update();
     });
 }
-Widget::~Widget() {}
+MainWindow::~MainWindow() {}
 
-bool Widget::crackCheck()
+bool MainWindow::crackCheck()
 {
 }

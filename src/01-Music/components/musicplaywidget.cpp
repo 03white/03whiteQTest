@@ -157,12 +157,15 @@ void ScrollTextWidget::updateScroll(){
 /*
 @class:MusicPlayWidget
 */
-MusicPlayWidget::MusicPlayWidget(NowPlayingCover*npc,ScrollTextWidget*stw,QWidget*parent=nullptr)
+MusicPlayWidget::MusicPlayWidget(NowPlayingCover*npc,ScrollTextWidget*stw,QWidget*parent)
     : QWidget(parent)
     , mainLayout_(new QHBoxLayout(this))
     , rightLayout_(new QVBoxLayout())
     , rbLayout_(new QHBoxLayout())
 {
+    mainLayout_->setSpacing(10);
+    rightLayout_->setSpacing(15);
+    rbLayout_->setAlignment(Qt::AlignLeft);
     mainLayout_->addWidget(npc);
     npc->setParent(this);
     mainLayout_->addLayout(rightLayout_);

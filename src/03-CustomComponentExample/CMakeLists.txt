@@ -1,4 +1,4 @@
-project(03-example)
+project(03-CustomComponentExample)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/build/bin)
 # 1. 创建app
 add_executable(${PROJECT_NAME} 

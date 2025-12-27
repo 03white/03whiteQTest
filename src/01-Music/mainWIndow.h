@@ -3,6 +3,7 @@
 #include "components/singleSelect.h"
 #include "components/musicplaywidget.h"
 #include "components/strokehoverbutton.h"
+#include "components/songMenuSingleSelect.h"
 #include <QApplication>
 #include <QWidget>
 #include <QHBoxLayout>
@@ -10,12 +11,13 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QMouseEvent>
-class FramelessWindow : public QWidget
+
+class MainWindow : public QWidget
 {
     Q_OBJECT
 
 public:
-    FramelessWindow(QWidget *parent = nullptr) : QWidget(parent)
+    MainWindow(QWidget *parent = nullptr) : QWidget(parent)
     {
         // 设置无边框和透明背景
         setWindowFlags(Qt::FramelessWindowHint);
@@ -46,8 +48,8 @@ public:
         rMidmainWidget->setStyleSheet("background-color:yellow");
         rbBar->setStyleSheet("background-color:white");
         subVLayout->addWidget(rTopBar, 1);
-        subVLayout->addWidget(rMidmainWidget, 8);
-        subVLayout->addWidget(rbBar, 1);
+        subVLayout->addWidget(rMidmainWidget, 8.2);
+        subVLayout->addWidget(rbBar, 0.8);
 
         minBtn = new customIcon(":/icons/minimize.svg", "Minimize", 5, this);
         maxBtn = new customIcon(":/icons/maxmize.svg", "Maxmize", 5, this);
@@ -68,26 +70,34 @@ public:
         preBtn = new customIcon(":icons/pre.svg", "Pre", 10, this);
         nextBtn = new customIcon(":icons/next.svg", "Next", 10, this);
         playModel = new customIcon(":icons/randomplay.svg", "Random", 10, this);
-        soundBtnTest = new StrokeHoverButton(":icons/sound.svg",QColor(0,255,0),this);
+        soundBtnTest = new MusicPlayWidget::StrokeHoverButton(":icons/sound.svg",QColor(0,255,0),this);
+        playlist =new MusicPlayWidget::StrokeHoverButton(":icons/playlist.svg",QColor(0,255,0),this);
+        loveSongBtn = new MusicPlayWidget::StrokeHoverButton(":icons/unlove.svg",QColor(0,255,0),this);
+        loadSongBtn = new MusicPlayWidget::StrokeHoverButton(":icons/loadsong.svg",QColor(0,255,0),this);
         playingCover = new MusicPlayWidget::NowPlayingCover(":pics/donadona.png", ":pics/coverhover.svg", this);
-        scrollText =new MusicPlayWidget::ScrollTextWidget("123456789",this);
+        scrollText =new MusicPlayWidget::ScrollTextWidget("崩坏世界的歌姬-小林未郁",this);
+        musicPlayWidget =new MusicPlayWidget::MusicPlayWidget(playingCover,scrollText,this);
+        musicPlayWidget->addItem(loveSongBtn);
+        musicPlayWidget->addItem(loadSongBtn);
         playAndPauseBtn->setFixedSize(30, 30);
         preBtn->setFixedSize(30, 30);
         nextBtn->setFixedSize(30, 30);
         playModel->setFixedSize(30, 30);
-        soundBtnTest->setFixedSize(25, 25);
-        scrollText->setFixedSize(40,10);
+        soundBtnTest->setFixedSize(20, 20);
+        scrollText->setFixedSize(150,10);
+        loveSongBtn->setFixedSize(20,20);
+        loadSongBtn->setFixedSize(18,18);
         bottomBarMidLayout = new QHBoxLayout(rbBar);
         bottomBarMidLayout->setSpacing(15);
-        bottomBarMidLayout->addWidget(playingCover, 0, Qt::AlignLeft);
-        bottomBarMidLayout->addWidget(scrollText);
+        bottomBarMidLayout->addWidget(musicPlayWidget);
         bottomBarMidLayout->addStretch(1);
         bottomBarMidLayout->addWidget(playModel);
         bottomBarMidLayout->addWidget(preBtn);
         bottomBarMidLayout->addWidget(playAndPauseBtn);
         bottomBarMidLayout->addWidget(nextBtn);
-        bottomBarMidLayout->addWidget(soundBtnTest);
         bottomBarMidLayout->addStretch(1);
+        bottomBarMidLayout->addWidget(soundBtnTest);
+        bottomBarMidLayout->addWidget(playlist);
 
         loveBtn = new SingleSelectItem(":icons/love.svg", "我喜欢", this);
         loadBtn = new SingleSelectItem(":icons/load.svg", "本地和下载", this);
@@ -95,10 +105,12 @@ public:
         loadBtn->setFixedHeight(32);
         leftPageLayout = new QVBoxLayout(leftPage);
         leftPageLayout->setContentsMargins(20, 75, 20, 200);
-        singleSelectGroup = new SingleSelectGroup("我的音乐");
-        singleSelectGroup->addItem(loveBtn);
-        singleSelectGroup->addItem(loadBtn);
-        leftPageLayout->addWidget(singleSelectGroup);
+        myMusic = new SingleSelectGroup("我的音乐");
+        myMusic->addItem(loveBtn);
+        myMusic->addItem(loadBtn);
+        button =new TextButton("我创建的音乐",this);
+        leftPageLayout->addWidget(myMusic);
+        leftPageLayout->addWidget(button);
 
         // 信号槽连接
         connect(minBtn, &QPushButton::clicked, this, &QWidget::showMinimized);
@@ -148,13 +160,18 @@ private:
     customIcon *nextBtn;
     customIcon *playModel;
     customIcon *soundBtn;
-    StrokeHoverButton *soundBtnTest;
+    MusicPlayWidget::StrokeHoverButton *soundBtnTest;
+    MusicPlayWidget::StrokeHoverButton *playlist;
     QVBoxLayout *leftPageLayout;
-    SingleSelectGroup *singleSelectGroup;
+    SingleSelectGroup *myMusic;
     SingleSelectItem *loveBtn;
     SingleSelectItem *loadBtn;
     MusicPlayWidget::NowPlayingCover *playingCover;
     MusicPlayWidget::ScrollTextWidget *scrollText;
+    MusicPlayWidget::StrokeHoverButton *loveSongBtn;
+    MusicPlayWidget::StrokeHoverButton *loadSongBtn;
+    MusicPlayWidget::MusicPlayWidget *musicPlayWidget;
+    TextButton *button;
     QPoint dragPos;
     bool dragging = false;
 };

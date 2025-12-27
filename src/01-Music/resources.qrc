@@ -1,0 +1,23 @@
+<!DOCTYPE RCC>
+<RCC>
+  <qresource prefix="/">
+    <file>icons/close.svg</file>
+    <file>icons/maxmize.svg</file>
+    <file>icons/minimize.svg</file>
+    <file>icons/playing.svg</file>
+    <file>icons/pause.svg</file>
+    <file>icons/pre.svg</file>
+    <file>icons/next.svg</file>
+    <file>icons/randomplay.svg</file>
+    <file>icons/sound.svg</file>
+    <file>icons/love.svg</file>
+    <file>icons/load.svg</file>
+    <file>icons/unlove.svg</file>
+    <file>icons/loadsong.svg</file>
+    <file>pics/donadona.png</file>
+    <file>pics/coverhover.svg</file>
+    <file>icons/playlist.svg</file>
+    <file>icons/expand.svg</file>
+    <file>icons/collapse.svg</file>
+  </qresource>
+</RCC>

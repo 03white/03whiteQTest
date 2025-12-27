@@ -1,4 +1,4 @@
-#include "widget.h"
+#include "mainWindow.h"
 
 #include <QApplication>
 
