@@ -9,6 +9,8 @@ public method
 SongMenuSingleSelectItem::SongMenuSingleSelectItem(QString text,qint32 radius,QWidget *parent)
                                                     : text_(text)
                                                     , radius_(radius)
+                                                    , selected_(false)
+                                                    , bgColor_(defaultColor_)
                                                     , QPushButton(parent)
 {
 
@@ -23,12 +25,19 @@ protected method (event virtual method)
 *************/
 //event method
 void SongMenuSingleSelectItem::paintEvent(QPaintEvent *event){
+     if(selected_){
+        bgColor_=selectedColor_;    
+    }else{
+        if(bgColor_==selectedColor_){//如果是切换单选按钮而非悬浮
+            bgColor_=defaultColor_;
+        }
+    }
     //绘制背景色
     QPainter bgPainter(this);
     bgPainter.setRenderHints(QPainter::Antialiasing);
     bgPainter.setPen(Qt::NoPen);
     bgPainter.setBrush(bgColor_);
-    bgPainter.drawRect(this->rect());
+    bgPainter.drawRoundedRect(this->rect(),radius_,radius_);
     //绘制文字
     const double textLeftRatio=0.4;
     const double textTopBottomRatio=0.25;
@@ -105,67 +114,55 @@ void TextButton::leaveEvent(QEvent *event){
     textColor_=defaultColor_;
     update();
 }
-
-/*IconButton*/
+/*SongMenuSingleSelectHeader*/
 /*************
 public method 
 *************/
-
-//constructor
-IconButton::IconButton(QString svgPath,QWidget *parent)
-                    : QPushButton(parent)
+SongMenuSingleSelectHeader::SongMenuSingleSelectHeader(QString prompt,QWidget *parent)
+                            : promptButton_(new TextButton(prompt,this))
+                            , layout_(new QHBoxLayout(this))
+                            , QWidget(parent)
 {
-    if(!svgPath.isEmpty()){
-       //读取并解析svg数据
-        QSvgRenderer render;
-        render.load(svgPath);
-        QSize size=render.defaultSize();
-        iconPixmap_=std::make_unique<QPixmap>(size);
-        iconPixmap_->fill(Qt::transparent);
-        QPainter painter(iconPixmap_.get());//paintdevice is iconPixmap_
-        painter.setRenderHints(QPainter::Antialiasing);
-        render.render(&painter);
-        widgetRatio_=size.width()/size.height();
-    }
+    layout_->addWidget(promptButton_);
 }
+
+void SongMenuSingleSelectHeader::addButton(MusicPlayWidget::StrokeHoverButton *button){
+    layout_->addWidget(button);
+}
+
+/*SongMenuSingleSelectGroup*/
 /*************
-protected method (event virtual method)
+public method 
 *************/
-//event method
-void IconButton::paintEvent(QPaintEvent *event){
-    QPainter bgPainter(this);
-    bgPainter.setRenderHints(QPainter::Antialiasing);
-    bgPainter.setPen(Qt::NoPen);
-    bgPainter.setBrush(QColor(0,0,0,0));
-    bgPainter.drawRect(this->rect());
+SongMenuSingleSelectGroup::SongMenuSingleSelectGroup(QString headerPrompt,QWidget *parent):QWidget(parent){
+    layout_=new QVBoxLayout(this);
+    layout_->setContentsMargins(0,0,0,0);
+    layout_->setSpacing(10);
+    layout_->setAlignment(Qt::AlignTop);
+    header_=new SongMenuSingleSelectHeader(headerPrompt,this);
+    layout_->addWidget(header_);
+}
 
-    QPainter pixmapPainter(this);
+void SongMenuSingleSelectGroup::addItem(SongMenuSingleSelectItem*singleSelect){
+    songMenuSingleSelectList_.push_back(singleSelect);
+    layout_->addWidget(singleSelect);
+    connect(singleSelect,&SongMenuSingleSelectItem::clicked,this,&SongMenuSingleSelectGroup::onItemClicked);
+}
+
+/*************
+private slots 
+*************/
+void SongMenuSingleSelectGroup::onItemClicked(){
+SongMenuSingleSelectItem* clickedItem = qobject_cast<SongMenuSingleSelectItem*>(sender());//槽函数直接获取信号对象
     
-
+    if (!clickedItem) return;
+    if (clickedItem == currentSelectedItem_) return;
+    if (currentSelectedItem_) {
+        currentSelectedItem_->setSelected(false);
+    }
+    clickedItem->setSelected(true);
+    currentSelectedItem_ = clickedItem;
 }
-
-void IconButton::enterEvent(QEnterEvent *event){
-
-
-
-}
-
-void IconButton::leaveEvent(QEvent *event){
-
-
-
-
-}
-
-
-
-
-
-
-
-
-
-
 
 
 

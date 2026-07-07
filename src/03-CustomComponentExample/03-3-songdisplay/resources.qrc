@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resource/add.png</file>
+        <file>resource/download.png</file>
+        <file>resource/love.png</file>
+        <file>resource/more.png</file>
+    </qresource>
+</RCC>

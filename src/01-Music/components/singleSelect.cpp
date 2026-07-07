@@ -38,7 +38,7 @@ void SingleSelectItem::paintEvent(QPaintEvent *event){
     bgPainter.setRenderHints(QPainter::Antialiasing);
     bgPainter.setPen(Qt::NoPen);
     bgPainter.setBrush(bgColor);
-    bgPainter.drawRect(this->rect());
+    bgPainter.drawRoundedRect(this->rect(),radius_,radius_);
 
     // 定义间距比例（可调整）
     const double iconTopBottomRatio = 0.25;  // 图标上下边距比例

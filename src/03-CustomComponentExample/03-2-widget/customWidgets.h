@@ -17,7 +17,15 @@
 #include <QLabel>
 #include <QVBoxLayout>
 #include <QGraphicsOpacityEffect>
-
+/*
+这些风格化组件
+1.customIcon
+2.singleSelectGroup+singleSelectItem
+3.horizontalValueAdjuster 
+4.bigIconButton
+5.textInputItem
+6.textButton
+*/
 class customIcon : public QPushButton{
     Q_OBJECT
 

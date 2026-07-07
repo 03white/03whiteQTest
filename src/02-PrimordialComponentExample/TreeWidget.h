@@ -1,16 +1,6 @@
-#include<QApplication>
+#pragma once
 #include<QWidget>
 #include<QTreeWidget>
-void Test01(QWidget *widget);
-void Test02(QWidget *widget);
-int main(int argc,char *argv[]){
-    QApplication app(argc,argv);
-    QWidget widget;
-    widget.resize(800,600);
-    Test01(&widget);
-    widget.show();
-    return app.exec();
-}
 void Test01(QWidget *widget){
     QTreeWidget* treeWidget=new QTreeWidget(widget);
     treeWidget->resize(300,600);

@@ -30,7 +30,7 @@ protected:
     void enterEvent(QEnterEvent *event) override;
     void leaveEvent(QEvent *event) override;
 private:
-    qint32 radius_;//圆角
+    const qint32 radius_=10;//圆角
     qreal widgetRatio;//宽高比
     bool selected_;
     QPixmap *svgPixmap_;
@@ -38,7 +38,7 @@ private:
     QString text_;
     QColor bgColor;
     QColor defaultColor=QColor(0,0,0,0);
-    QColor selectedColor=QColor("#ec4141");
+    QColor selectedColor=QColor("#d2d9d1");
     QColor hoverColor = QColor(225, 225, 225); 
     void init();
 };
