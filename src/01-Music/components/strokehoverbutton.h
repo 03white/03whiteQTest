@@ -19,13 +19,15 @@ class StrokeHoverButton:public QPushButton{
 public:
     //constructor
     StrokeHoverButton(QString iconPath="",QColor hoverColor=QColor(31,225,100,1),QWidget *parent=nullptr);
+    // 更换图标（最大化/还原切换用）
+    void setIconPath(const QString &path);
 protected:
     void paintEvent(QPaintEvent *event)override;
     void enterEvent(QEnterEvent *event)override;
     void leaveEvent(QEvent *event)override;
 private:
-    std::unique_ptr<QPixmap> iconPixmap_;
-    qreal widgetRatio_;//图标的宽高比
+    QSvgRenderer *svgRenderer_ = nullptr;  // 矢量渲染器，每次 paint 按实际尺寸渲染
+    qreal widgetRatio_;                    // 图标的宽高比
     QColor hoverColor_;
     bool isHovered_;
 };

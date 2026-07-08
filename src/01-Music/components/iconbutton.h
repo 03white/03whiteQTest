@@ -15,10 +15,11 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event)override;
 private:
-    QPixmap* anoImag; // 备用图标
+    QPixmap* anoImag = nullptr;           // 位图模式备用图标（向后兼容）
+    QSvgRenderer *altSvgRenderer_ = nullptr; // SVG 模式备用渲染器
     bool useMainIcon; // 当前是否使用主图标
     QString mainIconPath; // 主图标路径（用于重新加载）
     QString alternateIconPath; // 备用图标路径（用于重新加载）
-    
+
     void loadAlternateIcon();
 };

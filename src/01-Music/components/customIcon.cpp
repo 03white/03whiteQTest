@@ -3,19 +3,15 @@
 customIcon::customIcon(QString iconPath, QString hint, int r, QWidget *parent):
     QPushButton(parent),
     radius(r),
-    iconHint(hint){
-    QSvgRenderer renderer;
-    renderer.load(iconPath);
-    QSize size = renderer.defaultSize();
-
-    iconImg = new QPixmap(size);
-    iconImg->fill(Qt::transparent);
-
-    QPainter painter(iconImg);
-    painter.setRenderHints(QPainter::Antialiasing);
-    renderer.render(&painter);//将图标写入iconImg(QPixmap)？
-
-    widgetRatio = iconImg->height() / iconImg->width();
+    iconHint(hint)
+{
+    // 不再渲染到固定尺寸的位图，而是缓存 QSvgRenderer，
+    // paintEvent 时直接矢量渲染到目标尺寸，彻底消除锯齿
+    svgRenderer_ = new QSvgRenderer(iconPath, this);
+    if (svgRenderer_->isValid()) {
+        QSize size = svgRenderer_->defaultSize();
+        widgetRatio = size.height() / (qreal)size.width();
+    }
     bgColor = defaultColor;
 }
 
@@ -38,14 +34,23 @@ void customIcon::paintEvent(QPaintEvent *event){
     bgPainter.setBrush(bgColor); //填充色
     bgPainter.drawRoundedRect(this->rect(), radius, radius);
 
-    QPainter pixmapPainter(this);
-    pixmapPainter.setRenderHints(QPainter::Antialiasing);
-    pixmapPainter.translate(width() / 2, height() / 2);
-    pixmapPainter.rotate(rotation);
-    pixmapPainter.translate(-width() / 2, -height() / 2);
+    QPainter iconPainter(this);
+    iconPainter.setRenderHints(QPainter::Antialiasing);
+    iconPainter.translate(width() / 2, height() / 2);
+    iconPainter.rotate(rotation);
+    iconPainter.translate(-width() / 2, -height() / 2);
+
     int w = iconSizeRate * width();
     int h = iconSizeRate * height();
-    pixmapPainter.drawPixmap(width() / 2 - w / 2, height() / 2 - h / 2, w, h, *iconImg);
+    QRectF targetRect(width() / 2 - w / 2, height() / 2 - h / 2, w, h);
+
+    if (svgRenderer_ && svgRenderer_->isValid()) {
+        // SVG 模式：每次 paint 都从矢量渲染到当前实际尺寸 → 无锯齿
+        svgRenderer_->render(&iconPainter, targetRect);
+    } else if (iconImg) {
+        // 位图模式：向后兼容（QPMap 构造函数进来的）
+        iconPainter.drawPixmap(targetRect.toRect(), *iconImg);
+    }
 }
 
 void customIcon::enterEvent(QEnterEvent *event){

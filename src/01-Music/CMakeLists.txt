@@ -1,7 +1,18 @@
 project(01-Music)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/build/bin)
-file(GLOB SRC ${PROJECT_SOURCE_DIR}/*.cpp ${PROJECT_SOURCE_DIR}/components/*.cpp)
-file(GLOB HEAD ${PROJECT_SOURCE_DIR}/*.h ${PROJECT_SOURCE_DIR}/components/*.h)    
+file(GLOB SRC 
+${PROJECT_SOURCE_DIR}/*.cpp 
+${PROJECT_SOURCE_DIR}/components/*.cpp 
+${PROJECT_SOURCE_DIR}/widget/*.cpp
+${PROJECT_SOURCE_DIR}/utils/*.cpp
+)
+file(GLOB HEAD 
+${PROJECT_SOURCE_DIR}/*.h 
+${PROJECT_SOURCE_DIR}/components/*.h 
+${PROJECT_SOURCE_DIR}/widget/*.h
+${PROJECT_SOURCE_DIR}/utils/*.h
+)   
+ 
 # 1. 创建app
 add_executable(${PROJECT_NAME} 
     ${SRC}
@@ -19,8 +30,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt${QT_VERSION}::Svg
 )
 
-# 3. 如果有模块特定的头文件目录，可以在这里添加
-# target_include_directories(core_lib PUBLIC include)
+# 3. 将项目根目录加入 include path，这样任何文件都可以
+#    直接 #include "utils/xxx.h" 而不需要写相对路径
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 # 对于旧版GCC，添加文件系统库支持
 # 设置Windows子系统为GUI（避免控制台窗口）
 if(WIN32)

@@ -25,7 +25,8 @@ public:
     //setter
     void setRotationAngle(qreal angle = 0){rotation = angle;update();}
 protected:
-    QPixmap *iconImg;
+    QPixmap *iconImg = nullptr;               // 位图模式（向后兼容）
+    QSvgRenderer *svgRenderer_ = nullptr;     // SVG 模式：直接矢量渲染，无锯齿
     void paintEvent(QPaintEvent* event);
     void enterEvent(QEnterEvent *event);
     void leaveEvent(QEvent* event);

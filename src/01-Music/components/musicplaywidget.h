@@ -29,11 +29,11 @@ private:
     std::unique_ptr<QPixmap>hoverPixmap_;
 };
 
-class IconButton:public QPushButton{
+class PlayIconButton:public QPushButton{
     Q_OBJECT
 public:
-    //constructor 
-    IconButton(const QString &iconPath,const QString &iconHint="",QWidget *parent=nullptr);
+    //constructor
+    PlayIconButton(const QString &iconPath,const QString &iconHint="",QWidget *parent=nullptr);
 protected:
     void paintEvent(QPaintEvent *event)override;
     void enterEvent(QEnterEvent *event)override;

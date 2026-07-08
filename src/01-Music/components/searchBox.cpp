@@ -4,7 +4,7 @@ SearchBox::SearchBox(qint32 radius,QWidget *parent)
                     , hovered_(false)
                     , radius_(radius)
                     , layout_(new QHBoxLayout(this))
-                    , searchbtn_(new MusicPlayWidget::StrokeHoverButton(":icons/searchBox.svg"))
+                    , searchbtn_(new MusicPlayWidget::StrokeHoverButton(":/icons/search.svg"))
 {
     int fontSize = static_cast<int>(height() * 0.4);  // 按钮高度的85%
     font_.setPixelSize(fontSize);
@@ -15,7 +15,7 @@ void SearchBox::paintEvent(QPaintEvent *event){
     QPainter bgPainter(this);
     bgPainter.setRenderHints(QPainter::Antialiasing);
     bgPainter.setPen(Qt::NoPen); //没有边框
-    bgPainter.setBrush(QColor("#e0e5df")); //填充色
+    bgPainter.setBrush(QColor("#E3E3E3")); //填充色
     bgPainter.drawRoundedRect(this->rect(), radius_, radius_);
     if(!hovered_){
         QPainter textPainter(this);

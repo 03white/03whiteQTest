@@ -20,19 +20,12 @@ IconButton::IconButton(const QPixmap &icon, const QPixmap &alternateIcon, QStrin
 }
 
 void IconButton::loadAlternateIcon(){
+    // SVG 模式：创建备用渲染器（不再转为位图）
     if (!alternateIconPath.isEmpty()) {
-        QSvgRenderer renderer;
-        if (renderer.load(alternateIconPath)) {
-            QSize size = renderer.defaultSize();
-            if (anoImag) {
-                delete anoImag;
-            }
-            anoImag = new QPixmap(size);
-            anoImag->fill(Qt::transparent);
-            QPainter painter(anoImag);
-            painter.setRenderHint(QPainter::Antialiasing);
-            renderer.render(&painter);
+        if (altSvgRenderer_) {
+            delete altSvgRenderer_;
         }
+        altSvgRenderer_ = new QSvgRenderer(alternateIconPath, this);
     }
 }
 
@@ -51,20 +44,25 @@ void IconButton::setAlternateIcon(const QPixmap &icon){
 }
 
 void IconButton::toggleIcons(){
-    if (anoImag && !anoImag->isNull()) {
-        // 交换图标指针 - 这是关键！
+    if (svgRenderer_ && altSvgRenderer_ && altSvgRenderer_->isValid()) {
+        // SVG 模式：交换两个渲染器，customIcon::paintEvent 自动画新的
+        std::swap(svgRenderer_, altSvgRenderer_);
+        useMainIcon = !useMainIcon;
+        update();
+    } else if (anoImag && !anoImag->isNull()) {
+        // 位图模式：交换位图指针（向后兼容）
         QPixmap* temp = iconImg;
         iconImg = anoImag;
         anoImag = temp;
-        
         useMainIcon = !useMainIcon;
-        update(); // 触发重绘
+        update();
     }
 }
 
 void IconButton::mousePressEvent(QMouseEvent *event){
     if (event->button() == Qt::LeftButton) {
         toggleIcons(); // 切换图标
+        emit clicked(); // 通知外部：按钮被点击了
     }
 }
 //防止自动调用父类mouseReleaseEvent，导致图标变大

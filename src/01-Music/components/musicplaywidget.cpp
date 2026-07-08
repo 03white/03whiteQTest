@@ -33,9 +33,9 @@ void NowPlayingCover::leaveEvent(QEvent*event){
 }
 
 /*
-@class:IconButton
+@class:PlayIconButton
 */
-IconButton::IconButton(const QString &iconPath,const QString &iconHint,QWidget *parent)
+PlayIconButton::PlayIconButton(const QString &iconPath,const QString &iconHint,QWidget *parent)
             :iconHint_(iconHint)
             ,hovered_(false)
             ,QPushButton(parent)
@@ -51,20 +51,20 @@ IconButton::IconButton(const QString &iconPath,const QString &iconHint,QWidget *
     iconHWRatio_ = lovePixmap_->height() / lovePixmap_->width();
 }
 
-void IconButton::paintEvent(QPaintEvent *event){
+void PlayIconButton::paintEvent(QPaintEvent *event){
     resize(width(),width()*iconHWRatio_);
     QPainter pixmapPainter(this);
     pixmapPainter.setRenderHints(QPainter::Antialiasing);
     pixmapPainter.drawPixmap((width()-lovePixmap_->width())/2,(height()-lovePixmap_->height())/2,*lovePixmap_);
 }
 
-void IconButton::enterEvent(QEnterEvent *event){
+void PlayIconButton::enterEvent(QEnterEvent *event){
 
 
 
 }
 
-void IconButton::leaveEvent(QEvent *event){
+void PlayIconButton::leaveEvent(QEvent *event){
 
 
 }
